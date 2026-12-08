@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7ffb3cbdf7cd444295045f785bdd6b3f" Name="Diagram1">
+        <EntityTypeShape EntityType="OgrIsler2026Model.Bolum" Width="1.5" PointX="0.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.Danisman" Width="1.5" PointX="3" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.Ders" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.DersDanisman" Width="1.5" PointX="5.5" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.KisiselBilgi" Width="1.5" PointX="9.375" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.Kullanici" Width="1.5" PointX="11.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.Not" Width="1.5" PointX="9.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.OkulBilgi" Width="1.5" PointX="5.25" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.OkulBilgiDers" Width="1.5" PointX="7.5" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.ProGRAM" Width="1.5" PointX="3" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.SinavTuru" Width="1.5" PointX="7.5" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="OgrIsler2026Model.sysdiagrams" Width="1.5" PointX="11.25" PointY="3.75" IsExpanded="true" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_Danisman_Bolum" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_Ders_Bolum" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_Program_Bolum" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_DersDanisman_Danisman" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_OkulBilgi_Danisman" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_DersDanisman_Ders" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_OkulBilgiDers_Ders" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_OkulBilgi_KisiselBilgi" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_Notlar_OkulBilgiDers" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_Notlar_SinavTuru" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_OkulBilgi_Program" ManuallyRouted="false" />
+        <AssociationConnector Association="OgrIsler2026Model.FK_OkulBilgiDers_OkulBilgi" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

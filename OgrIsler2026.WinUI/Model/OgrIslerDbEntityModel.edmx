@@ -1,0 +1,802 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="OgrIsler2026Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bolum">
+          <Key>
+            <PropertyRef Name="BKodu" />
+          </Key>
+          <Property Name="BKodu" Type="nchar" MaxLength="3" Nullable="false" />
+          <Property Name="BAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Danisman">
+          <Key>
+            <PropertyRef Name="DKodu" />
+          </Key>
+          <Property Name="DKodu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DAdi" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="DSoyadi" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="BKodu" Type="nchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Ders">
+          <Key>
+            <PropertyRef Name="DersKodu" />
+          </Key>
+          <Property Name="DersKodu" Type="nchar" MaxLength="6" Nullable="false" />
+          <Property Name="DersAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Akts" Type="tinyint" Nullable="false" />
+          <Property Name="Hds" Type="tinyint" Nullable="false" />
+          <Property Name="BKodu" Type="nchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DersDanisman">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DersKodu" Type="nchar" MaxLength="6" Nullable="false" />
+          <Property Name="DKodu" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KisiselBilgi">
+          <Key>
+            <PropertyRef Name="OgrNo" />
+          </Key>
+          <Property Name="OgrNo" Type="nchar" MaxLength="9" Nullable="false" />
+          <Property Name="Adi" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="Soyadi" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="TcKimlik" Type="nchar" MaxLength="11" Nullable="false" />
+          <Property Name="Cinsiyet" Type="bit" Nullable="false" />
+          <Property Name="DTarih" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kullanici">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kadi" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="Sifre" Type="nvarchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Notlar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OkulBilgiDersId" Type="int" Nullable="false" />
+          <Property Name="Puan" Type="tinyint" Nullable="false" />
+          <Property Name="SinavTuruId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OkulBilgi">
+          <Key>
+            <PropertyRef Name="OgrNo" />
+          </Key>
+          <Property Name="OgrNo" Type="nchar" MaxLength="9" Nullable="false" />
+          <Property Name="Sinif" Type="tinyint" Nullable="false" />
+          <Property Name="PKodu" Type="nchar" MaxLength="3" Nullable="false" />
+          <Property Name="DKodu" Type="int" />
+        </EntityType>
+        <EntityType Name="OkulBilgiDers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OgrNo" Type="nchar" MaxLength="9" Nullable="false" />
+          <Property Name="DersKodu" Type="nchar" MaxLength="6" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Program">
+          <Key>
+            <PropertyRef Name="PKodu" />
+          </Key>
+          <Property Name="PKodu" Type="nchar" MaxLength="3" Nullable="false" />
+          <Property Name="PAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BKodu" Type="nchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SinavTuru">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SinavAdi" Type="nvarchar" MaxLength="25" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <Association Name="FK_Danisman_Bolum">
+          <End Role="Bolum" Type="Self.Bolum" Multiplicity="1" />
+          <End Role="Danisman" Type="Self.Danisman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolum">
+              <PropertyRef Name="BKodu" />
+            </Principal>
+            <Dependent Role="Danisman">
+              <PropertyRef Name="BKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ders_Bolum">
+          <End Role="Bolum" Type="Self.Bolum" Multiplicity="1" />
+          <End Role="Ders" Type="Self.Ders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolum">
+              <PropertyRef Name="BKodu" />
+            </Principal>
+            <Dependent Role="Ders">
+              <PropertyRef Name="BKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DersDanisman_Danisman">
+          <End Role="Danisman" Type="Self.Danisman" Multiplicity="1" />
+          <End Role="DersDanisman" Type="Self.DersDanisman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Danisman">
+              <PropertyRef Name="DKodu" />
+            </Principal>
+            <Dependent Role="DersDanisman">
+              <PropertyRef Name="DKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DersDanisman_Ders">
+          <End Role="Ders" Type="Self.Ders" Multiplicity="1" />
+          <End Role="DersDanisman" Type="Self.DersDanisman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ders">
+              <PropertyRef Name="DersKodu" />
+            </Principal>
+            <Dependent Role="DersDanisman">
+              <PropertyRef Name="DersKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Notlar_OkulBilgiDers">
+          <End Role="OkulBilgiDers" Type="Self.OkulBilgiDers" Multiplicity="1" />
+          <End Role="Notlar" Type="Self.Notlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OkulBilgiDers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Notlar">
+              <PropertyRef Name="OkulBilgiDersId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Notlar_SinavTuru">
+          <End Role="SinavTuru" Type="Self.SinavTuru" Multiplicity="1" />
+          <End Role="Notlar" Type="Self.Notlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SinavTuru">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Notlar">
+              <PropertyRef Name="SinavTuruId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgi_Danisman">
+          <End Role="Danisman" Type="Self.Danisman" Multiplicity="0..1" />
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Danisman">
+              <PropertyRef Name="DKodu" />
+            </Principal>
+            <Dependent Role="OkulBilgi">
+              <PropertyRef Name="DKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgi_KisiselBilgi">
+          <End Role="KisiselBilgi" Type="Self.KisiselBilgi" Multiplicity="1" />
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="KisiselBilgi">
+              <PropertyRef Name="OgrNo" />
+            </Principal>
+            <Dependent Role="OkulBilgi">
+              <PropertyRef Name="OgrNo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgi_Program">
+          <End Role="Program" Type="Self.Program" Multiplicity="1" />
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Program">
+              <PropertyRef Name="PKodu" />
+            </Principal>
+            <Dependent Role="OkulBilgi">
+              <PropertyRef Name="PKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgiDers_Ders">
+          <End Role="Ders" Type="Self.Ders" Multiplicity="1" />
+          <End Role="OkulBilgiDers" Type="Self.OkulBilgiDers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ders">
+              <PropertyRef Name="DersKodu" />
+            </Principal>
+            <Dependent Role="OkulBilgiDers">
+              <PropertyRef Name="DersKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgiDers_OkulBilgi">
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="1" />
+          <End Role="OkulBilgiDers" Type="Self.OkulBilgiDers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OkulBilgi">
+              <PropertyRef Name="OgrNo" />
+            </Principal>
+            <Dependent Role="OkulBilgiDers">
+              <PropertyRef Name="OgrNo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Program_Bolum">
+          <End Role="Bolum" Type="Self.Bolum" Multiplicity="1" />
+          <End Role="Program" Type="Self.Program" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolum">
+              <PropertyRef Name="BKodu" />
+            </Principal>
+            <Dependent Role="Program">
+              <PropertyRef Name="BKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OgrIsler2026ModelStoreContainer">
+          <EntitySet Name="Bolum" EntityType="Self.Bolum" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Danisman" EntityType="Self.Danisman" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ders" EntityType="Self.Ders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DersDanisman" EntityType="Self.DersDanisman" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KisiselBilgi" EntityType="Self.KisiselBilgi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kullanici" EntityType="Self.Kullanici" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Notlar" EntityType="Self.Notlar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OkulBilgi" EntityType="Self.OkulBilgi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OkulBilgiDers" EntityType="Self.OkulBilgiDers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Program" EntityType="Self.Program" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SinavTuru" EntityType="Self.SinavTuru" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Danisman_Bolum" Association="Self.FK_Danisman_Bolum">
+            <End Role="Bolum" EntitySet="Bolum" />
+            <End Role="Danisman" EntitySet="Danisman" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ders_Bolum" Association="Self.FK_Ders_Bolum">
+            <End Role="Bolum" EntitySet="Bolum" />
+            <End Role="Ders" EntitySet="Ders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DersDanisman_Danisman" Association="Self.FK_DersDanisman_Danisman">
+            <End Role="Danisman" EntitySet="Danisman" />
+            <End Role="DersDanisman" EntitySet="DersDanisman" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DersDanisman_Ders" Association="Self.FK_DersDanisman_Ders">
+            <End Role="Ders" EntitySet="Ders" />
+            <End Role="DersDanisman" EntitySet="DersDanisman" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Notlar_OkulBilgiDers" Association="Self.FK_Notlar_OkulBilgiDers">
+            <End Role="OkulBilgiDers" EntitySet="OkulBilgiDers" />
+            <End Role="Notlar" EntitySet="Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Notlar_SinavTuru" Association="Self.FK_Notlar_SinavTuru">
+            <End Role="SinavTuru" EntitySet="SinavTuru" />
+            <End Role="Notlar" EntitySet="Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgi_Danisman" Association="Self.FK_OkulBilgi_Danisman">
+            <End Role="Danisman" EntitySet="Danisman" />
+            <End Role="OkulBilgi" EntitySet="OkulBilgi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgi_KisiselBilgi" Association="Self.FK_OkulBilgi_KisiselBilgi">
+            <End Role="KisiselBilgi" EntitySet="KisiselBilgi" />
+            <End Role="OkulBilgi" EntitySet="OkulBilgi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgi_Program" Association="Self.FK_OkulBilgi_Program">
+            <End Role="Program" EntitySet="Program" />
+            <End Role="OkulBilgi" EntitySet="OkulBilgi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgiDers_Ders" Association="Self.FK_OkulBilgiDers_Ders">
+            <End Role="Ders" EntitySet="Ders" />
+            <End Role="OkulBilgiDers" EntitySet="OkulBilgiDers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgiDers_OkulBilgi" Association="Self.FK_OkulBilgiDers_OkulBilgi">
+            <End Role="OkulBilgi" EntitySet="OkulBilgi" />
+            <End Role="OkulBilgiDers" EntitySet="OkulBilgiDers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Program_Bolum" Association="Self.FK_Program_Bolum">
+            <End Role="Bolum" EntitySet="Bolum" />
+            <End Role="Program" EntitySet="Program" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="OgrIsler2026Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Bolum">
+          <Key>
+            <PropertyRef Name="BKodu" />
+          </Key>
+          <Property Name="BKodu" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="BAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Danisman" Relationship="Self.FK_Danisman_Bolum" FromRole="Bolum" ToRole="Danisman" />
+          <NavigationProperty Name="Ders" Relationship="Self.FK_Ders_Bolum" FromRole="Bolum" ToRole="Ders" />
+          <NavigationProperty Name="Program" Relationship="Self.FK_Program_Bolum" FromRole="Bolum" ToRole="Program" />
+        </EntityType>
+        <EntityType Name="Danisman">
+          <Key>
+            <PropertyRef Name="DKodu" />
+          </Key>
+          <Property Name="DKodu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DAdi" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DSoyadi" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BKodu" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Bolum" Relationship="Self.FK_Danisman_Bolum" FromRole="Danisman" ToRole="Bolum" />
+          <NavigationProperty Name="DersDanisman" Relationship="Self.FK_DersDanisman_Danisman" FromRole="Danisman" ToRole="DersDanisman" />
+          <NavigationProperty Name="OkulBilgi" Relationship="Self.FK_OkulBilgi_Danisman" FromRole="Danisman" ToRole="OkulBilgi" />
+        </EntityType>
+        <EntityType Name="Ders">
+          <Key>
+            <PropertyRef Name="DersKodu" />
+          </Key>
+          <Property Name="DersKodu" Type="String" MaxLength="6" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="DersAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Akts" Type="Byte" Nullable="false" />
+          <Property Name="Hds" Type="Byte" Nullable="false" />
+          <Property Name="BKodu" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Bolum" Relationship="Self.FK_Ders_Bolum" FromRole="Ders" ToRole="Bolum" />
+          <NavigationProperty Name="DersDanisman" Relationship="Self.FK_DersDanisman_Ders" FromRole="Ders" ToRole="DersDanisman" />
+          <NavigationProperty Name="OkulBilgiDers" Relationship="Self.FK_OkulBilgiDers_Ders" FromRole="Ders" ToRole="OkulBilgiDers" />
+        </EntityType>
+        <EntityType Name="DersDanisman">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DersKodu" Type="String" MaxLength="6" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="DKodu" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Danisman" Relationship="Self.FK_DersDanisman_Danisman" FromRole="DersDanisman" ToRole="Danisman" />
+          <NavigationProperty Name="Ders" Relationship="Self.FK_DersDanisman_Ders" FromRole="DersDanisman" ToRole="Ders" />
+        </EntityType>
+        <EntityType Name="KisiselBilgi">
+          <Key>
+            <PropertyRef Name="OgrNo" />
+          </Key>
+          <Property Name="OgrNo" Type="String" MaxLength="9" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Adi" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Soyadi" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TcKimlik" Type="String" MaxLength="11" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Cinsiyet" Type="Boolean" Nullable="false" />
+          <Property Name="DTarih" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="OkulBilgi" Relationship="Self.FK_OkulBilgi_KisiselBilgi" FromRole="KisiselBilgi" ToRole="OkulBilgi" />
+        </EntityType>
+        <EntityType Name="Kullanici">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kadi" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Sifre" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Not">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OkulBilgiDersId" Type="Int32" Nullable="false" />
+          <Property Name="Puan" Type="Byte" Nullable="false" />
+          <Property Name="SinavTuruId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="OkulBilgiDers" Relationship="Self.FK_Notlar_OkulBilgiDers" FromRole="Notlar" ToRole="OkulBilgiDers" />
+          <NavigationProperty Name="SinavTuru" Relationship="Self.FK_Notlar_SinavTuru" FromRole="Notlar" ToRole="SinavTuru" />
+        </EntityType>
+        <EntityType Name="OkulBilgi">
+          <Key>
+            <PropertyRef Name="OgrNo" />
+          </Key>
+          <Property Name="OgrNo" Type="String" MaxLength="9" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Sinif" Type="Byte" Nullable="false" />
+          <Property Name="PKodu" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="DKodu" Type="Int32" />
+          <NavigationProperty Name="Danisman" Relationship="Self.FK_OkulBilgi_Danisman" FromRole="OkulBilgi" ToRole="Danisman" />
+          <NavigationProperty Name="KisiselBilgi" Relationship="Self.FK_OkulBilgi_KisiselBilgi" FromRole="OkulBilgi" ToRole="KisiselBilgi" />
+          <NavigationProperty Name="Program" Relationship="Self.FK_OkulBilgi_Program" FromRole="OkulBilgi" ToRole="Program" />
+          <NavigationProperty Name="OkulBilgiDers" Relationship="Self.FK_OkulBilgiDers_OkulBilgi" FromRole="OkulBilgi" ToRole="OkulBilgiDers" />
+        </EntityType>
+        <EntityType Name="OkulBilgiDers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OgrNo" Type="String" MaxLength="9" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="DersKodu" Type="String" MaxLength="6" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Ders" Relationship="Self.FK_OkulBilgiDers_Ders" FromRole="OkulBilgiDers" ToRole="Ders" />
+          <NavigationProperty Name="Notlar" Relationship="Self.FK_Notlar_OkulBilgiDers" FromRole="OkulBilgiDers" ToRole="Notlar" />
+          <NavigationProperty Name="OkulBilgi" Relationship="Self.FK_OkulBilgiDers_OkulBilgi" FromRole="OkulBilgiDers" ToRole="OkulBilgi" />
+        </EntityType>
+        <EntityType Name="ProGRAM">
+          <Key>
+            <PropertyRef Name="PKodu" />
+          </Key>
+          <Property Name="PKodu" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="PAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BKodu" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Bolum" Relationship="Self.FK_Program_Bolum" FromRole="Program" ToRole="Bolum" />
+          <NavigationProperty Name="OkulBilgi" Relationship="Self.FK_OkulBilgi_Program" FromRole="Program" ToRole="OkulBilgi" />
+        </EntityType>
+        <EntityType Name="SinavTuru">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SinavAdi" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Notlar" Relationship="Self.FK_Notlar_SinavTuru" FromRole="SinavTuru" ToRole="Notlar" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK_Danisman_Bolum">
+          <End Role="Bolum" Type="Self.Bolum" Multiplicity="1" />
+          <End Role="Danisman" Type="Self.Danisman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolum">
+              <PropertyRef Name="BKodu" />
+            </Principal>
+            <Dependent Role="Danisman">
+              <PropertyRef Name="BKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ders_Bolum">
+          <End Role="Bolum" Type="Self.Bolum" Multiplicity="1" />
+          <End Role="Ders" Type="Self.Ders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolum">
+              <PropertyRef Name="BKodu" />
+            </Principal>
+            <Dependent Role="Ders">
+              <PropertyRef Name="BKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Program_Bolum">
+          <End Role="Bolum" Type="Self.Bolum" Multiplicity="1" />
+          <End Role="Program" Type="OgrIsler2026Model.ProGRAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolum">
+              <PropertyRef Name="BKodu" />
+            </Principal>
+            <Dependent Role="Program">
+              <PropertyRef Name="BKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DersDanisman_Danisman">
+          <End Role="Danisman" Type="Self.Danisman" Multiplicity="1" />
+          <End Role="DersDanisman" Type="Self.DersDanisman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Danisman">
+              <PropertyRef Name="DKodu" />
+            </Principal>
+            <Dependent Role="DersDanisman">
+              <PropertyRef Name="DKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgi_Danisman">
+          <End Role="Danisman" Type="Self.Danisman" Multiplicity="0..1" />
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Danisman">
+              <PropertyRef Name="DKodu" />
+            </Principal>
+            <Dependent Role="OkulBilgi">
+              <PropertyRef Name="DKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DersDanisman_Ders">
+          <End Role="Ders" Type="Self.Ders" Multiplicity="1" />
+          <End Role="DersDanisman" Type="Self.DersDanisman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ders">
+              <PropertyRef Name="DersKodu" />
+            </Principal>
+            <Dependent Role="DersDanisman">
+              <PropertyRef Name="DersKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgiDers_Ders">
+          <End Role="Ders" Type="Self.Ders" Multiplicity="1" />
+          <End Role="OkulBilgiDers" Type="Self.OkulBilgiDers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ders">
+              <PropertyRef Name="DersKodu" />
+            </Principal>
+            <Dependent Role="OkulBilgiDers">
+              <PropertyRef Name="DersKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgi_KisiselBilgi">
+          <End Role="KisiselBilgi" Type="Self.KisiselBilgi" Multiplicity="1" />
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="KisiselBilgi">
+              <PropertyRef Name="OgrNo" />
+            </Principal>
+            <Dependent Role="OkulBilgi">
+              <PropertyRef Name="OgrNo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Notlar_OkulBilgiDers">
+          <End Role="OkulBilgiDers" Type="Self.OkulBilgiDers" Multiplicity="1" />
+          <End Role="Notlar" Type="OgrIsler2026Model.Not" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OkulBilgiDers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Notlar">
+              <PropertyRef Name="OkulBilgiDersId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Notlar_SinavTuru">
+          <End Role="SinavTuru" Type="Self.SinavTuru" Multiplicity="1" />
+          <End Role="Notlar" Type="OgrIsler2026Model.Not" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SinavTuru">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Notlar">
+              <PropertyRef Name="SinavTuruId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgi_Program">
+          <End Role="Program" Type="OgrIsler2026Model.ProGRAM" Multiplicity="1" />
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Program">
+              <PropertyRef Name="PKodu" />
+            </Principal>
+            <Dependent Role="OkulBilgi">
+              <PropertyRef Name="PKodu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OkulBilgiDers_OkulBilgi">
+          <End Role="OkulBilgi" Type="Self.OkulBilgi" Multiplicity="1" />
+          <End Role="OkulBilgiDers" Type="Self.OkulBilgiDers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OkulBilgi">
+              <PropertyRef Name="OgrNo" />
+            </Principal>
+            <Dependent Role="OkulBilgiDers">
+              <PropertyRef Name="OgrNo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OgrIsler2026Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Bolumler" EntityType="Self.Bolum" />
+          <EntitySet Name="Danismanlar" EntityType="Self.Danisman" />
+          <EntitySet Name="Dersler" EntityType="Self.Ders" />
+          <EntitySet Name="DersDanismanlar" EntityType="Self.DersDanisman" />
+          <EntitySet Name="KisiselBilgiler" EntityType="Self.KisiselBilgi" />
+          <EntitySet Name="Kullanicilar" EntityType="Self.Kullanici" />
+          <EntitySet Name="Notlar" EntityType="OgrIsler2026Model.Not" />
+          <EntitySet Name="OkulBilgileri" EntityType="Self.OkulBilgi" />
+          <EntitySet Name="OkulBilgiDersler" EntityType="Self.OkulBilgiDers" />
+          <EntitySet Name="Programlar" EntityType="OgrIsler2026Model.ProGRAM" />
+          <EntitySet Name="SinavTurleri" EntityType="Self.SinavTuru" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <AssociationSet Name="FK_Danisman_Bolum" Association="Self.FK_Danisman_Bolum">
+            <End Role="Bolum" EntitySet="Bolumler" />
+            <End Role="Danisman" EntitySet="Danismanlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ders_Bolum" Association="Self.FK_Ders_Bolum">
+            <End Role="Bolum" EntitySet="Bolumler" />
+            <End Role="Ders" EntitySet="Dersler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Program_Bolum" Association="Self.FK_Program_Bolum">
+            <End Role="Bolum" EntitySet="Bolumler" />
+            <End Role="Program" EntitySet="Programlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DersDanisman_Danisman" Association="Self.FK_DersDanisman_Danisman">
+            <End Role="Danisman" EntitySet="Danismanlar" />
+            <End Role="DersDanisman" EntitySet="DersDanismanlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgi_Danisman" Association="Self.FK_OkulBilgi_Danisman">
+            <End Role="Danisman" EntitySet="Danismanlar" />
+            <End Role="OkulBilgi" EntitySet="OkulBilgileri" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DersDanisman_Ders" Association="Self.FK_DersDanisman_Ders">
+            <End Role="Ders" EntitySet="Dersler" />
+            <End Role="DersDanisman" EntitySet="DersDanismanlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgiDers_Ders" Association="Self.FK_OkulBilgiDers_Ders">
+            <End Role="Ders" EntitySet="Dersler" />
+            <End Role="OkulBilgiDers" EntitySet="OkulBilgiDersler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgi_KisiselBilgi" Association="Self.FK_OkulBilgi_KisiselBilgi">
+            <End Role="KisiselBilgi" EntitySet="KisiselBilgiler" />
+            <End Role="OkulBilgi" EntitySet="OkulBilgileri" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Notlar_OkulBilgiDers" Association="Self.FK_Notlar_OkulBilgiDers">
+            <End Role="OkulBilgiDers" EntitySet="OkulBilgiDersler" />
+            <End Role="Notlar" EntitySet="Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Notlar_SinavTuru" Association="Self.FK_Notlar_SinavTuru">
+            <End Role="SinavTuru" EntitySet="SinavTurleri" />
+            <End Role="Notlar" EntitySet="Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgi_Program" Association="Self.FK_OkulBilgi_Program">
+            <End Role="Program" EntitySet="Programlar" />
+            <End Role="OkulBilgi" EntitySet="OkulBilgileri" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OkulBilgiDers_OkulBilgi" Association="Self.FK_OkulBilgiDers_OkulBilgi">
+            <End Role="OkulBilgi" EntitySet="OkulBilgileri" />
+            <End Role="OkulBilgiDers" EntitySet="OkulBilgiDersler" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="OgrIsler2026ModelStoreContainer" CdmEntityContainer="OgrIsler2026Entities">
+          <EntitySetMapping Name="Bolumler">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.Bolum">
+              <MappingFragment StoreEntitySet="Bolum">
+                <ScalarProperty Name="BKodu" ColumnName="BKodu" />
+                <ScalarProperty Name="BAdi" ColumnName="BAdi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Danismanlar">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.Danisman">
+              <MappingFragment StoreEntitySet="Danisman">
+                <ScalarProperty Name="DKodu" ColumnName="DKodu" />
+                <ScalarProperty Name="DAdi" ColumnName="DAdi" />
+                <ScalarProperty Name="DSoyadi" ColumnName="DSoyadi" />
+                <ScalarProperty Name="BKodu" ColumnName="BKodu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Dersler">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.Ders">
+              <MappingFragment StoreEntitySet="Ders">
+                <ScalarProperty Name="DersKodu" ColumnName="DersKodu" />
+                <ScalarProperty Name="DersAdi" ColumnName="DersAdi" />
+                <ScalarProperty Name="Akts" ColumnName="Akts" />
+                <ScalarProperty Name="Hds" ColumnName="Hds" />
+                <ScalarProperty Name="BKodu" ColumnName="BKodu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DersDanismanlar">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.DersDanisman">
+              <MappingFragment StoreEntitySet="DersDanisman">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DersKodu" ColumnName="DersKodu" />
+                <ScalarProperty Name="DKodu" ColumnName="DKodu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KisiselBilgiler">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.KisiselBilgi">
+              <MappingFragment StoreEntitySet="KisiselBilgi">
+                <ScalarProperty Name="OgrNo" ColumnName="OgrNo" />
+                <ScalarProperty Name="Adi" ColumnName="Adi" />
+                <ScalarProperty Name="Soyadi" ColumnName="Soyadi" />
+                <ScalarProperty Name="TcKimlik" ColumnName="TcKimlik" />
+                <ScalarProperty Name="Cinsiyet" ColumnName="Cinsiyet" />
+                <ScalarProperty Name="DTarih" ColumnName="DTarih" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kullanicilar">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.Kullanici">
+              <MappingFragment StoreEntitySet="Kullanici">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Kadi" ColumnName="Kadi" />
+                <ScalarProperty Name="Sifre" ColumnName="Sifre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Notlar">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.Not">
+              <MappingFragment StoreEntitySet="Notlar">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OkulBilgiDersId" ColumnName="OkulBilgiDersId" />
+                <ScalarProperty Name="Puan" ColumnName="Puan" />
+                <ScalarProperty Name="SinavTuruId" ColumnName="SinavTuruId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OkulBilgileri">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.OkulBilgi">
+              <MappingFragment StoreEntitySet="OkulBilgi">
+                <ScalarProperty Name="OgrNo" ColumnName="OgrNo" />
+                <ScalarProperty Name="Sinif" ColumnName="Sinif" />
+                <ScalarProperty Name="PKodu" ColumnName="PKodu" />
+                <ScalarProperty Name="DKodu" ColumnName="DKodu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OkulBilgiDersler">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.OkulBilgiDers">
+              <MappingFragment StoreEntitySet="OkulBilgiDers">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OgrNo" ColumnName="OgrNo" />
+                <ScalarProperty Name="DersKodu" ColumnName="DersKodu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Programlar">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.ProGRAM">
+              <MappingFragment StoreEntitySet="Program">
+                <ScalarProperty Name="PKodu" ColumnName="PKodu" />
+                <ScalarProperty Name="PAdi" ColumnName="PAdi" />
+                <ScalarProperty Name="BKodu" ColumnName="BKodu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SinavTurleri">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.SinavTuru">
+              <MappingFragment StoreEntitySet="SinavTuru">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SinavAdi" ColumnName="SinavAdi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="OgrIsler2026Model.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
