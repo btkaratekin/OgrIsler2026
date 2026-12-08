@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("OgrIsler2026.WinUI")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("Öğrenci İşleri Otomasyonu 2026")]
+[assembly: AssemblyDescription("Bu Program, BİL-203 Görsel Programlama Dersinde Öğrencilerin Geliştirdikleri Bir Öğrenci İşleri Otomasyon Yazılımıdır.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("OgrIsler2026.WinUI")]
-[assembly: AssemblyCopyright("Copyright ©  2026")]
+[assembly: AssemblyCompany("Cankırı Karatekin Üniversitesi")]
+[assembly: AssemblyProduct("Öğrenci İşleri Otomasyonu 2026")]
+[assembly: AssemblyCopyright("Tüm Hakları Saklıdır. © 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

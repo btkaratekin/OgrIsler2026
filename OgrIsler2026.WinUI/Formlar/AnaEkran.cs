@@ -21,5 +21,11 @@ namespace OgrIsler2026.WinUI.Formlar
         {
             Application.Exit();
         }
+
+        private void programHakkındaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Hakkinda hakkinda = new Hakkinda();
+            hakkinda.ShowDialog();
+        }
     }
 }
