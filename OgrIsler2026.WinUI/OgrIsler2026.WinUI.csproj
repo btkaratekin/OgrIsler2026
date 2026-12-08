@@ -76,6 +76,12 @@
     <Compile Include="Formlar\KullaniciGiris.Designer.cs">
       <DependentUpon>KullaniciGiris.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formlar\OgrenciListe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formlar\OgrenciListe.Designer.cs">
+      <DependentUpon>OgrenciListe.cs</DependentUpon>
+    </Compile>
     <Compile Include="Model\Bolum.cs">
       <DependentUpon>OgrIslerDbEntityModel.tt</DependentUpon>
     </Compile>
@@ -127,6 +133,7 @@
     <Compile Include="Model\sysdiagrams.cs">
       <DependentUpon>OgrIslerDbEntityModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\ViewModel\Ogrenci.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Formlar\AnaEkran.resx">
@@ -137,6 +144,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formlar\KullaniciGiris.resx">
       <DependentUpon>KullaniciGiris.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formlar\OgrenciListe.resx">
+      <DependentUpon>OgrenciListe.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
