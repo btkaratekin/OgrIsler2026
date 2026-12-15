@@ -48,17 +48,14 @@
             this.listelemelerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sistemeKayıtlıÖğrencilerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bölümProgramİşleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.derslerNotlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.hakkındaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.danışmanİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.danışmanEkleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.danışmanıDüzenleSilToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem7 = new System.Windows.Forms.ToolStripSeparator();
             this.öğrenciDanışmanıDeğiştirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.danışmanDersAtamaDeğiştirmeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.derslerNotlarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dersİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem8 = new System.Windows.Forms.ToolStripSeparator();
-            this.notİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dersEkleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dersDüzenleSilToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem9 = new System.Windows.Forms.ToolStripSeparator();
@@ -66,13 +63,15 @@
             this.öğrencilerinAldıklarıDersListeleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem10 = new System.Windows.Forms.ToolStripSeparator();
             this.öğrenciDersKaydıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem8 = new System.Windows.Forms.ToolStripSeparator();
+            this.notİşlemleriToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.hakkındaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.programHakkındaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
             // 
-            this.menuStrip1.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.öğrenciİşleriToolStripMenuItem,
@@ -81,7 +80,8 @@
             this.hakkındaToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1562, 33);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 1, 0, 1);
+            this.menuStrip1.Size = new System.Drawing.Size(1041, 24);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -95,7 +95,7 @@
             this.toolStripMenuItem3,
             this.listelemelerToolStripMenuItem});
             this.öğrenciİşleriToolStripMenuItem.Name = "öğrenciİşleriToolStripMenuItem";
-            this.öğrenciİşleriToolStripMenuItem.Size = new System.Drawing.Size(131, 29);
+            this.öğrenciİşleriToolStripMenuItem.Size = new System.Drawing.Size(88, 22);
             this.öğrenciİşleriToolStripMenuItem.Text = "Öğrenci İşleri";
             // 
             // öğrenciİşlemleriToolStripMenuItem
@@ -105,35 +105,35 @@
             this.öğrenciDüzenleSilToolStripMenuItem,
             this.toolStripMenuItem4});
             this.öğrenciİşlemleriToolStripMenuItem.Name = "öğrenciİşlemleriToolStripMenuItem";
-            this.öğrenciİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(328, 34);
+            this.öğrenciİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(218, 22);
             this.öğrenciİşlemleriToolStripMenuItem.Text = "Öğrenci İşlemleri";
             // 
             // öğrenciEkleToolStripMenuItem
             // 
             this.öğrenciEkleToolStripMenuItem.Name = "öğrenciEkleToolStripMenuItem";
-            this.öğrenciEkleToolStripMenuItem.Size = new System.Drawing.Size(286, 34);
+            this.öğrenciEkleToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
             this.öğrenciEkleToolStripMenuItem.Text = "Öğrenci Ekle";
             // 
             // öğrenciDüzenleSilToolStripMenuItem
             // 
             this.öğrenciDüzenleSilToolStripMenuItem.Name = "öğrenciDüzenleSilToolStripMenuItem";
-            this.öğrenciDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(286, 34);
+            this.öğrenciDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
             this.öğrenciDüzenleSilToolStripMenuItem.Text = "Öğrenci Düzenle && Sil";
             // 
             // toolStripMenuItem4
             // 
             this.toolStripMenuItem4.Name = "toolStripMenuItem4";
-            this.toolStripMenuItem4.Size = new System.Drawing.Size(283, 6);
+            this.toolStripMenuItem4.Size = new System.Drawing.Size(186, 6);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(325, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(215, 6);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(325, 6);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(215, 6);
             // 
             // bölümToolStripMenuItem
             // 
@@ -146,93 +146,76 @@
             this.toolStripMenuItem6,
             this.sistemeKayıtlıBölümVeProgramlarToolStripMenuItem});
             this.bölümToolStripMenuItem.Name = "bölümToolStripMenuItem";
-            this.bölümToolStripMenuItem.Size = new System.Drawing.Size(328, 34);
+            this.bölümToolStripMenuItem.Size = new System.Drawing.Size(218, 22);
             this.bölümToolStripMenuItem.Text = "Bölüm && Program İşlemleri";
             // 
             // bölümEkleToolStripMenuItem
             // 
             this.bölümEkleToolStripMenuItem.Name = "bölümEkleToolStripMenuItem";
-            this.bölümEkleToolStripMenuItem.Size = new System.Drawing.Size(399, 34);
+            this.bölümEkleToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.bölümEkleToolStripMenuItem.Text = "Bölüm Ekle";
             // 
             // bölümDüzenleSilToolStripMenuItem
             // 
             this.bölümDüzenleSilToolStripMenuItem.Name = "bölümDüzenleSilToolStripMenuItem";
-            this.bölümDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(399, 34);
+            this.bölümDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.bölümDüzenleSilToolStripMenuItem.Text = "Bölüm Düzenle && Sil";
             // 
             // toolStripMenuItem5
             // 
             this.toolStripMenuItem5.Name = "toolStripMenuItem5";
-            this.toolStripMenuItem5.Size = new System.Drawing.Size(396, 6);
+            this.toolStripMenuItem5.Size = new System.Drawing.Size(262, 6);
             // 
             // programEkleToolStripMenuItem
             // 
             this.programEkleToolStripMenuItem.Name = "programEkleToolStripMenuItem";
-            this.programEkleToolStripMenuItem.Size = new System.Drawing.Size(399, 34);
+            this.programEkleToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.programEkleToolStripMenuItem.Text = "Program Ekle";
             // 
             // programDüzenleSilToolStripMenuItem
             // 
             this.programDüzenleSilToolStripMenuItem.Name = "programDüzenleSilToolStripMenuItem";
-            this.programDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(399, 34);
+            this.programDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.programDüzenleSilToolStripMenuItem.Text = "Program Düzenle && Sil";
             // 
             // toolStripMenuItem6
             // 
             this.toolStripMenuItem6.Name = "toolStripMenuItem6";
-            this.toolStripMenuItem6.Size = new System.Drawing.Size(396, 6);
+            this.toolStripMenuItem6.Size = new System.Drawing.Size(262, 6);
             // 
             // sistemeKayıtlıBölümVeProgramlarToolStripMenuItem
             // 
             this.sistemeKayıtlıBölümVeProgramlarToolStripMenuItem.Name = "sistemeKayıtlıBölümVeProgramlarToolStripMenuItem";
-            this.sistemeKayıtlıBölümVeProgramlarToolStripMenuItem.Size = new System.Drawing.Size(399, 34);
+            this.sistemeKayıtlıBölümVeProgramlarToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.sistemeKayıtlıBölümVeProgramlarToolStripMenuItem.Text = "Sisteme Kayıtlı Bölüm ve Programlar";
             // 
             // toolStripMenuItem3
             // 
             this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(325, 6);
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(215, 6);
             // 
             // listelemelerToolStripMenuItem
             // 
             this.listelemelerToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.sistemeKayıtlıÖğrencilerToolStripMenuItem});
             this.listelemelerToolStripMenuItem.Name = "listelemelerToolStripMenuItem";
-            this.listelemelerToolStripMenuItem.Size = new System.Drawing.Size(328, 34);
+            this.listelemelerToolStripMenuItem.Size = new System.Drawing.Size(218, 22);
             this.listelemelerToolStripMenuItem.Text = "Listelemeler";
             // 
             // sistemeKayıtlıÖğrencilerToolStripMenuItem
             // 
             this.sistemeKayıtlıÖğrencilerToolStripMenuItem.Name = "sistemeKayıtlıÖğrencilerToolStripMenuItem";
-            this.sistemeKayıtlıÖğrencilerToolStripMenuItem.Size = new System.Drawing.Size(313, 34);
+            this.sistemeKayıtlıÖğrencilerToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
             this.sistemeKayıtlıÖğrencilerToolStripMenuItem.Text = "Sisteme Kayıtlı Öğrenciler";
+            this.sistemeKayıtlıÖğrencilerToolStripMenuItem.Click += new System.EventHandler(this.sistemeKayıtlıÖğrencilerToolStripMenuItem_Click);
             // 
             // bölümProgramİşleriToolStripMenuItem
             // 
             this.bölümProgramİşleriToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.danışmanİşlemleriToolStripMenuItem});
             this.bölümProgramİşleriToolStripMenuItem.Name = "bölümProgramİşleriToolStripMenuItem";
-            this.bölümProgramİşleriToolStripMenuItem.Size = new System.Drawing.Size(148, 29);
+            this.bölümProgramİşleriToolStripMenuItem.Size = new System.Drawing.Size(99, 22);
             this.bölümProgramİşleriToolStripMenuItem.Text = "Danışman İşleri";
-            // 
-            // derslerNotlarToolStripMenuItem
-            // 
-            this.derslerNotlarToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.dersİşlemleriToolStripMenuItem,
-            this.toolStripMenuItem8,
-            this.notİşlemleriToolStripMenuItem});
-            this.derslerNotlarToolStripMenuItem.Name = "derslerNotlarToolStripMenuItem";
-            this.derslerNotlarToolStripMenuItem.Size = new System.Drawing.Size(156, 29);
-            this.derslerNotlarToolStripMenuItem.Text = "Dersler && Notlar";
-            // 
-            // hakkındaToolStripMenuItem
-            // 
-            this.hakkındaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.programHakkındaToolStripMenuItem});
-            this.hakkındaToolStripMenuItem.Name = "hakkındaToolStripMenuItem";
-            this.hakkındaToolStripMenuItem.Size = new System.Drawing.Size(102, 29);
-            this.hakkındaToolStripMenuItem.Text = "Hakkında";
             // 
             // danışmanİşlemleriToolStripMenuItem
             // 
@@ -243,37 +226,47 @@
             this.öğrenciDanışmanıDeğiştirToolStripMenuItem,
             this.danışmanDersAtamaDeğiştirmeToolStripMenuItem});
             this.danışmanİşlemleriToolStripMenuItem.Name = "danışmanİşlemleriToolStripMenuItem";
-            this.danışmanİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(270, 34);
+            this.danışmanİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(174, 22);
             this.danışmanİşlemleriToolStripMenuItem.Text = "Danışman İşlemleri";
             // 
             // danışmanEkleToolStripMenuItem
             // 
             this.danışmanEkleToolStripMenuItem.Name = "danışmanEkleToolStripMenuItem";
-            this.danışmanEkleToolStripMenuItem.Size = new System.Drawing.Size(401, 34);
+            this.danışmanEkleToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
             this.danışmanEkleToolStripMenuItem.Text = "Danışman Ekle";
             // 
             // danışmanıDüzenleSilToolStripMenuItem
             // 
             this.danışmanıDüzenleSilToolStripMenuItem.Name = "danışmanıDüzenleSilToolStripMenuItem";
-            this.danışmanıDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(401, 34);
+            this.danışmanıDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
             this.danışmanıDüzenleSilToolStripMenuItem.Text = "Danışmanı Düzenle && Sil";
             // 
             // toolStripMenuItem7
             // 
             this.toolStripMenuItem7.Name = "toolStripMenuItem7";
-            this.toolStripMenuItem7.Size = new System.Drawing.Size(398, 6);
+            this.toolStripMenuItem7.Size = new System.Drawing.Size(261, 6);
             // 
             // öğrenciDanışmanıDeğiştirToolStripMenuItem
             // 
             this.öğrenciDanışmanıDeğiştirToolStripMenuItem.Name = "öğrenciDanışmanıDeğiştirToolStripMenuItem";
-            this.öğrenciDanışmanıDeğiştirToolStripMenuItem.Size = new System.Drawing.Size(401, 34);
+            this.öğrenciDanışmanıDeğiştirToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
             this.öğrenciDanışmanıDeğiştirToolStripMenuItem.Text = "Öğrenci Danışmanı Değiştir";
             // 
             // danışmanDersAtamaDeğiştirmeToolStripMenuItem
             // 
             this.danışmanDersAtamaDeğiştirmeToolStripMenuItem.Name = "danışmanDersAtamaDeğiştirmeToolStripMenuItem";
-            this.danışmanDersAtamaDeğiştirmeToolStripMenuItem.Size = new System.Drawing.Size(401, 34);
+            this.danışmanDersAtamaDeğiştirmeToolStripMenuItem.Size = new System.Drawing.Size(264, 22);
             this.danışmanDersAtamaDeğiştirmeToolStripMenuItem.Text = "Danışman Ders Atama && Değiştirme";
+            // 
+            // derslerNotlarToolStripMenuItem
+            // 
+            this.derslerNotlarToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.dersİşlemleriToolStripMenuItem,
+            this.toolStripMenuItem8,
+            this.notİşlemleriToolStripMenuItem});
+            this.derslerNotlarToolStripMenuItem.Name = "derslerNotlarToolStripMenuItem";
+            this.derslerNotlarToolStripMenuItem.Size = new System.Drawing.Size(104, 22);
+            this.derslerNotlarToolStripMenuItem.Text = "Dersler && Notlar";
             // 
             // dersİşlemleriToolStripMenuItem
             // 
@@ -286,76 +279,83 @@
             this.toolStripMenuItem10,
             this.öğrenciDersKaydıToolStripMenuItem});
             this.dersİşlemleriToolStripMenuItem.Name = "dersİşlemleriToolStripMenuItem";
-            this.dersİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(270, 34);
+            this.dersİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
             this.dersİşlemleriToolStripMenuItem.Text = "Ders İşlemleri";
-            // 
-            // toolStripMenuItem8
-            // 
-            this.toolStripMenuItem8.Name = "toolStripMenuItem8";
-            this.toolStripMenuItem8.Size = new System.Drawing.Size(267, 6);
-            // 
-            // notİşlemleriToolStripMenuItem
-            // 
-            this.notİşlemleriToolStripMenuItem.Name = "notİşlemleriToolStripMenuItem";
-            this.notİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(270, 34);
-            this.notİşlemleriToolStripMenuItem.Text = "Not İşlemleri";
             // 
             // dersEkleToolStripMenuItem
             // 
             this.dersEkleToolStripMenuItem.Name = "dersEkleToolStripMenuItem";
-            this.dersEkleToolStripMenuItem.Size = new System.Drawing.Size(381, 34);
+            this.dersEkleToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.dersEkleToolStripMenuItem.Text = "Ders Ekle";
             // 
             // dersDüzenleSilToolStripMenuItem
             // 
             this.dersDüzenleSilToolStripMenuItem.Name = "dersDüzenleSilToolStripMenuItem";
-            this.dersDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(381, 34);
+            this.dersDüzenleSilToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.dersDüzenleSilToolStripMenuItem.Text = "Ders Düzenle && Sil";
             // 
             // toolStripMenuItem9
             // 
             this.toolStripMenuItem9.Name = "toolStripMenuItem9";
-            this.toolStripMenuItem9.Size = new System.Drawing.Size(378, 6);
+            this.toolStripMenuItem9.Size = new System.Drawing.Size(251, 6);
             // 
             // programlaraAitDersListeleriToolStripMenuItem
             // 
             this.programlaraAitDersListeleriToolStripMenuItem.Name = "programlaraAitDersListeleriToolStripMenuItem";
-            this.programlaraAitDersListeleriToolStripMenuItem.Size = new System.Drawing.Size(381, 34);
+            this.programlaraAitDersListeleriToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.programlaraAitDersListeleriToolStripMenuItem.Text = "Programlara Ait Ders Listeleri";
             // 
             // öğrencilerinAldıklarıDersListeleriToolStripMenuItem
             // 
             this.öğrencilerinAldıklarıDersListeleriToolStripMenuItem.Name = "öğrencilerinAldıklarıDersListeleriToolStripMenuItem";
-            this.öğrencilerinAldıklarıDersListeleriToolStripMenuItem.Size = new System.Drawing.Size(381, 34);
+            this.öğrencilerinAldıklarıDersListeleriToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.öğrencilerinAldıklarıDersListeleriToolStripMenuItem.Text = "Öğrencilerin Aldıkları Ders Listeleri";
             // 
             // toolStripMenuItem10
             // 
             this.toolStripMenuItem10.Name = "toolStripMenuItem10";
-            this.toolStripMenuItem10.Size = new System.Drawing.Size(378, 6);
+            this.toolStripMenuItem10.Size = new System.Drawing.Size(251, 6);
             // 
             // öğrenciDersKaydıToolStripMenuItem
             // 
             this.öğrenciDersKaydıToolStripMenuItem.Name = "öğrenciDersKaydıToolStripMenuItem";
-            this.öğrenciDersKaydıToolStripMenuItem.Size = new System.Drawing.Size(381, 34);
+            this.öğrenciDersKaydıToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.öğrenciDersKaydıToolStripMenuItem.Text = "Öğrenci Ders Kaydı";
+            // 
+            // toolStripMenuItem8
+            // 
+            this.toolStripMenuItem8.Name = "toolStripMenuItem8";
+            this.toolStripMenuItem8.Size = new System.Drawing.Size(141, 6);
+            // 
+            // notİşlemleriToolStripMenuItem
+            // 
+            this.notİşlemleriToolStripMenuItem.Name = "notİşlemleriToolStripMenuItem";
+            this.notİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
+            this.notİşlemleriToolStripMenuItem.Text = "Not İşlemleri";
+            // 
+            // hakkındaToolStripMenuItem
+            // 
+            this.hakkındaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.programHakkındaToolStripMenuItem});
+            this.hakkındaToolStripMenuItem.Name = "hakkındaToolStripMenuItem";
+            this.hakkındaToolStripMenuItem.Size = new System.Drawing.Size(69, 22);
+            this.hakkındaToolStripMenuItem.Text = "Hakkında";
             // 
             // programHakkındaToolStripMenuItem
             // 
             this.programHakkındaToolStripMenuItem.Name = "programHakkındaToolStripMenuItem";
-            this.programHakkındaToolStripMenuItem.Size = new System.Drawing.Size(270, 34);
+            this.programHakkındaToolStripMenuItem.Size = new System.Drawing.Size(173, 22);
             this.programHakkındaToolStripMenuItem.Text = "Program Hakkında";
             this.programHakkındaToolStripMenuItem.Click += new System.EventHandler(this.programHakkındaToolStripMenuItem_Click);
             // 
             // AnaEkran
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1562, 979);
+            this.ClientSize = new System.Drawing.Size(1041, 636);
             this.Controls.Add(this.menuStrip1);
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "AnaEkran";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Öğrenci İşleri Otomasyonu 2026";

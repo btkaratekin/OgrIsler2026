@@ -27,5 +27,13 @@ namespace OgrIsler2026.WinUI.Formlar
             Hakkinda hakkinda = new Hakkinda();
             hakkinda.ShowDialog();
         }
+
+        private void sistemeKayıtlıÖğrencilerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OgrenciListesi ogrliste = new OgrenciListesi();
+            ogrliste.MdiParent = this;
+            ogrliste.WindowState= FormWindowState.Maximized;
+            ogrliste.Show();
+        }
     }
 }

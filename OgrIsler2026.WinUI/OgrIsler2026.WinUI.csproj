@@ -64,6 +64,12 @@
     <Compile Include="Formlar\AnaEkran.Designer.cs">
       <DependentUpon>AnaEkran.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formlar\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formlar\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formlar\Hakkinda.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -75,6 +81,12 @@
     </Compile>
     <Compile Include="Formlar\KullaniciGiris.Designer.cs">
       <DependentUpon>KullaniciGiris.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formlar\OgrenciListesi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formlar\OgrenciListesi.Designer.cs">
+      <DependentUpon>OgrenciListesi.cs</DependentUpon>
     </Compile>
     <Compile Include="Model\Bolum.cs">
       <DependentUpon>OgrIslerDbEntityModel.tt</DependentUpon>
@@ -127,16 +139,29 @@
     <Compile Include="Model\sysdiagrams.cs">
       <DependentUpon>OgrIslerDbEntityModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\ViewModel\DanismanViewModel.cs" />
+    <Compile Include="Model\ViewModel\OgrenciListeViewModel.cs" />
+    <Compile Include="OgrIsler2026DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OgrIsler2026DataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Formlar\AnaEkran.resx">
       <DependentUpon>AnaEkran.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formlar\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formlar\Hakkinda.resx">
       <DependentUpon>Hakkinda.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formlar\KullaniciGiris.resx">
       <DependentUpon>KullaniciGiris.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formlar\OgrenciListesi.resx">
+      <DependentUpon>OgrenciListesi.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -153,6 +178,17 @@
     </EntityDeploy>
     <None Include="Model\OgrIslerDbEntityModel.edmx.diagram">
       <DependentUpon>OgrIslerDbEntityModel.edmx</DependentUpon>
+    </None>
+    <None Include="OgrIsler2026DataSet.xsc">
+      <DependentUpon>OgrIsler2026DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="OgrIsler2026DataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>OgrIsler2026DataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="OgrIsler2026DataSet.xss">
+      <DependentUpon>OgrIsler2026DataSet.xsd</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
